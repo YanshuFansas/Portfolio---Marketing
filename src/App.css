@@ -54,6 +54,48 @@
   opacity: 0.85;
 }
 
+/* Mobile nav toggle — hidden on desktop, shown only on small screens */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text-light);
+  transition: transform 0.25s ease, opacity 0.2s ease, background 0.3s ease;
+}
+
+.site-header.scrolled .nav-toggle-bar {
+  background: var(--text);
+}
+
+.nav-toggle.open .nav-toggle-bar {
+  background: var(--text);
+}
+
+.nav-toggle.open .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle.open .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle.open .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 /* Hero */
 .hero {
   min-height: 92vh;
@@ -994,6 +1036,7 @@
   .work-section,
   .about-section,
   .approach-section,
+  .skills-section,
   .contact-section,
   .site-footer {
     padding-left: 2rem;
@@ -1042,5 +1085,167 @@
 
   .capabilities {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Phones / small tablets — collapse nav into a toggle menu */
+@media (max-width: 700px) {
+  .nav-toggle {
+    display: flex;
+  }
+
+  .site-header nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 2rem 1.25rem;
+    background: rgba(250, 249, 247, 0.98);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+
+  .site-header nav.open {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .site-header nav a {
+    padding: 0.9rem 0;
+    font-size: 1rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header nav a:hover {
+    color: var(--accent);
+  }
+
+  .nav-cta {
+    margin-top: 0.85rem;
+    text-align: center;
+    border-bottom: none;
+    color: var(--text-light) !important;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .site-header {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .site-header nav {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 6rem 1.25rem 4rem;
+  }
+
+  .work-section {
+    padding: 4rem 1.25rem;
+  }
+
+  .about-section,
+  .contact-section {
+    padding: 4.5rem 1.25rem;
+  }
+
+  .approach-section {
+    padding: 4rem 1.25rem 1.5rem;
+  }
+
+  .skills-section {
+    padding: 3.5rem 1.25rem 4.5rem;
+  }
+
+  .site-footer {
+    padding: 2rem 1.25rem;
+  }
+
+  .approach-inner h2,
+  .about-inner h2,
+  .contact-inner h2 {
+    font-size: 2rem;
+  }
+
+  .about-inner h2 {
+    margin-bottom: 2.5rem;
+  }
+
+  .campaign {
+    margin-bottom: 4rem;
+    padding-bottom: 4rem;
+  }
+
+  .campaign-index {
+    font-size: 2.5rem;
+    min-width: 0;
+  }
+
+  .campaign-meta h3 {
+    font-size: 1.75rem;
+  }
+
+  .hero-visual {
+    height: 320px;
+  }
+
+  .tab-panel {
+    gap: 1.5rem;
+  }
+
+  .tab-content h4 {
+    font-size: 1.3rem;
+  }
+
+  .lightbox,
+  .story-modal-backdrop {
+    padding: 1rem;
+  }
+
+  .contact-inner p,
+  .campaign-overview,
+  .hero-bio {
+    font-size: 1rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+  .hero h1 {
+    font-size: 2.25rem;
+  }
+
+  .campaign-figure-value {
+    font-size: 2.75rem;
+  }
+
+  .icon-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tab-list {
+    gap: 0.5rem;
+  }
+
+  .tab-btn {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.8125rem;
   }
 }
