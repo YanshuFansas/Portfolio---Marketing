@@ -53,7 +53,7 @@ export const profile = {
   headline: 'Marketing Portfolio',
   linkedin: 'https://www.linkedin.com/in/yanshu-fan-57261532b',
   email: 'yanshufansas@gmail.com',
-  bio: 'Creative storyteller with rich multichannel media experience and strong stakeholder coordination skills. I specialize in translating complex ideas into engaging, multi-channel content that strengthens brand presence and drives engagement.',
+  bio: 'I take brand presence from idea to reality. My marketing experience spans strategy, coordination and event delivery, so I see both the big picture and the details that bring it to life.',
 }
 
 export const founderStories: FounderStory[] = [
