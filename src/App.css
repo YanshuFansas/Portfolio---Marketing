@@ -341,8 +341,12 @@
 
 @media (min-width: 769px) {
   .about-paper {
-    max-width: 900px;
-    padding: 2.75rem 3rem;
+  padding: 2.75rem 3rem;
+  }
+
+  .about-note {
+  max-width: 900px;
+  margin: 0 auto;
   }
 }
 
