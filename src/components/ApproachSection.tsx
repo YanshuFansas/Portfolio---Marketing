@@ -10,9 +10,9 @@ export function ApproachSection() {
           <picture>
             <source
               media="(min-width: 769px)"
-              srcSet="/images/about-me-with-in.png"
-              width={2059}
-              height={1518}
+              srcSet="/images/about-me-wide.png"
+              width={2864}
+              height={1274}
             />
             <img
               className="about-note"
