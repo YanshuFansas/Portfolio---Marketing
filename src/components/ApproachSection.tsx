@@ -6,23 +6,25 @@ export function ApproachSection() {
     <section id="approach" className="approach-section">
       <div className="approach-inner">
         <h2>About me</h2>
-        <picture>
-          <source
-            media="(min-width: 769px)"
-            srcSet="/images/about-me-with-in.png"
-            width={2108}
-            height={1625}
-          />
-          <img
-            className="about-note"
-            src="/images/about-me-mobile.png"
-            width={930}
-            height={3035}
-            alt={aboutNoteAlt}
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
+        <div className="about-paper">
+          <picture>
+            <source
+              media="(min-width: 769px)"
+              srcSet="/images/about-me-with-in.png"
+              width={2059}
+              height={1518}
+            />
+            <img
+              className="about-note"
+              src="/images/about-me-mobile.png"
+              width={896}
+              height={2821}
+              alt={aboutNoteAlt}
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
       </div>
     </section>
   )
