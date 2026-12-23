@@ -57,10 +57,10 @@ function App() {
           {profile.name}
         </a>
         <nav>
-          <a href="#approach">North Star</a>
+          <a href="#approach">About me</a>
           <a href="#work">Work</a>
           <a href="#skills">Skills</a>
-          <a href="#about">About</a>
+          <a href="#about">Capabilities</a>
           <a href="#contact" className="nav-cta">
             Contact
           </a>
